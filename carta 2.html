@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Carta Secreta by jorge torres </title>
+    <title>Carta Secreta by jt </title>
     <style>
+    
         body {
             font-family: 'Arial', sans-serif;
             margin: 0;
@@ -36,20 +37,32 @@
             }
         }
 
-        .screen {
-            display: none;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            text-align: center;
-            flex-direction: column;
-            position: relative;
-            z-index: 2;
-        }
+        /* Pantallas con transición suave */
+    .screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
 
-        .active {
-            display: flex;
-        }
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      z-index: 1;
+    }
+
+    .screen.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      z-index: 2;
+    }
 
         .password-screen {
             flex-direction: column;
@@ -137,12 +150,21 @@
                 background-color: #ded8d8;
                 transform: translateY(-2px);
             }
+
+            @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    h2, h4 {
+      animation: heartbeat 2.5s infinite ease-in-out;
+    }
     </style>
 </head>
 <body>
     <div class="hearts"></div>
     <div id="passwordScreen" class="screen password-screen active">
-        <img src="https://i.postimg.cc/B6JQv32x/d3249e1e9f012df8d106daeb0bc65b4f.jpg"
+        <img src="https://i.postimg.cc/vZpM61Fp/f50126f74d21f1791d37d03559dce212.jpg"
              alt="Imagen decorativa"
              class="password-img"
              style="width: 300px; height: auto;">
@@ -165,32 +187,55 @@
     </div>
     <div id="notepadScreen" class="screen">
         <div class="notepad" style="text-align: center;">
-            <img src="https://acortar.link/HZbeah"
+            <img src="https://i.postimg.cc/28Hrw9Vr/1745512998653.png"
                  alt="Imagen decorativa"
                  class="password-img"
-                 style="max-width: 100%; height: auto;">
+                 style="max-width: 100px; height: auto;">
             <h3 style="text-align: left; margin-bottom: 0;">📅 17 Septiembre 2025</h3>
             <h4 style="text-align: left; margin-top: 0;">💌 Mi Querida Profesora</h4>
-            <p style="text-align: justify;">
+            <p style="text-align: justify;  font-size: 20px;">
                 Querida profe, hoy quiero agradecerle con el corazón abierto y la mente llena de recuerdos. 
     Cada palabra, cada gesto suyo, ha sido semilla de conocimiento que florece en nuestro camino.
             </p>
-            <p style="text-align: justify;">
+            <p style="text-align: justify; font-size: 20px;">
                  Gracias por enseñarnos no solo lecciones de libros, sino también lecciones de vida; 
     por mostrarnos que aprender es descubrir mundos y que cada día es una oportunidad para crecer.
             </p>
-            <p style="text-align: justify;">
+            <p style="text-align: justify; font-size: 20px;">
                  Que la luz de su pasión siga iluminando corazones curiosos, y que sienta en este día todo 
-    el cariño y respeto que merece. 🌸
-            </p>
+    el cariño y respeto que merece.
             <p style="text-align: justify;">
-                🌎Los alumnos de 4° Años de Geografía 🌍
+                <h2>🌎Los alumnos de 4° Año de Geografía 🌍</h2>
             </p>
             <button class="back-btn" onclick="goBack()">🔙 Inicio</button>
         </div>
     </div>
-    <script>
+    <script> 
   function crearCorazones() {
+    function crearLapicesYLibros() {
+  const objetos = ['✏️', '📚','🌍','🗺️','🌋']; // lápiz y libro
+  const container = document.querySelector('.hearts');
+
+  setInterval(() => {
+    if (container.childElementCount < 30) { 
+      const obj = document.createElement('div');
+      obj.classList.add('heart');
+
+      // elige al azar entre lápiz o libro
+      obj.textContent = objetos[Math.floor(Math.random() * objetos.length)];
+
+      obj.style.left = Math.random() * 100 + 'vw';
+      obj.style.fontSize = (Math.random() * 20 + 15) + 'px';
+      obj.style.animationDuration = (Math.random() * 5 + 5) + 's';
+
+      container.appendChild(obj);
+
+      setTimeout(() => { obj.remove(); }, 8000);
+    }
+  }, 700); // velocidad de aparición
+}
+
+crearLapicesYLibros();
     const heartsContainer = document.querySelector('.hearts');
     setInterval(() => {
       const heart = document.createElement('div');
@@ -204,7 +249,7 @@
     }, 500);
   }
   crearCorazones();
-  const correctPassword = '2026';
+  const correctPassword = '2025';
   let input = '';
   function enterDigit(digit) {
     if (input.length < 4) {
